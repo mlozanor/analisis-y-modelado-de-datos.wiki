@@ -18,6 +18,10 @@ Movimientos en el inventario de WWI | Visualizar el número de productos que se 
 
 # ENTREGABLE:
 
+## 1.Modelo dimensional(60 puntos): completitud y correctitud del modelo propuesto.   
+
+## 2. Scripts de inserción de datos en las tablas (2 filas por tabla)(20 puntos): completitud y correctitud & 3.Sentencias SQL (20 puntos): completitud y correctitud.   
+
 [Archivo SQL con el Script del entregable CREATE, INSERT, SELECT.sql](https://github.com/user-attachments/files/21958994/Script.con.entregable.CREATE.INSERT.SELECT.sql)
 
 ### Vista Script por secciones mas su ejecucion
@@ -191,10 +195,4 @@ ORDER BY
 
 
 
-## Modelo dimensional(60 puntos): completitud y correctitud del modelo propuesto.   
 
-## Scripts de inserción de datos en las tablas (2 filas por tabla)(20 puntos): completitud y correctitud .
-
-
-
-## Sentencias SQL (20 puntos): completitud y correctitud.   
