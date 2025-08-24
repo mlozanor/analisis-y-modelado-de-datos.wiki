@@ -2,7 +2,7 @@
 
 ## [Enunciado](https://github.com/mlozanor/analisis-y-modelado-de-datos/wiki/Entrega:-Modelo-multidimensional-y-base-de-datos-(T)#enunciado)
 
-## [Entregable](https://github.com/mlozanor/analisis-y-modelado-de-datos/wiki/Entrega:-Modelo-multidimensional-y-base-de-datos-(T)#entregable)
+## [Entregable](https://github.com/mlozanor/analisis-y-modelado-de-datos/wiki/Entrega:-Modelo-multidimensional-y-base-de-datos-(T)#entregable-1)
 
 <html>
 <body>
