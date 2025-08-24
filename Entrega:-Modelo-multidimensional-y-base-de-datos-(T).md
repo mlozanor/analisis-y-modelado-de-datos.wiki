@@ -26,7 +26,7 @@ Movimientos en el inventario de WWI | Visualizar el número de productos que se 
 
 ### Vista Script por secciones mas su ejecucion
 
-#### **Entregable CREATE: Defina las sentencias para crear las tablas de cliente y movimiento de acuerdo con el modelo multidimensional que se comparte**
+#### **Entregable CREATE: Defina las sentencias para crear las tablas de cliente y movimiento de acuerdo con el modelo multidimensional que se comparte y tener en cuanta Incluir las llaves foráneas a nivel de la tabla de hechos**
 ```ruby
 -- Creación de la tabla Producto
 CREATE TABLE Producto (
