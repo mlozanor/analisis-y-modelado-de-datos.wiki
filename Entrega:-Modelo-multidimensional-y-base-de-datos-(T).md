@@ -18,8 +18,169 @@ Movimientos en el inventario de WWI | Visualizar el número de productos que se 
 
 # ENTREGABLE:
 
+[Archivo SQL con el Script del entregable CREATE, INSERT, SELECT.sql](https://github.com/user-attachments/files/21958994/Script.con.entregable.CREATE.INSERT.SELECT.sql)
+
+### Vista Script por secciones mas su ejecucion
+* **Entregable CREATE: Defina las sentencias para crear las tablas de cliente y movimiento de acuerdo con el modelo multidimensional que se comparte **
+```ruby
+-- Creación de la tabla Producto
+CREATE TABLE Producto (
+    ID_Producto_DWH INT PRIMARY KEY,
+    ID_Producto_T INT,
+    Nombre VARCHAR(255),
+    Marca VARCHAR(255),
+    Color VARCHAR(50),
+    Necesitarefrigeracion BOOLEAN,
+    Dias_tiempo_entrega INT,
+    cantidad_por_salida INT,
+    Precio_minorista_recomendado DECIMAL(10 , 2 ),
+    Impuesto DECIMAL(5 , 2 ),
+    Precio_unitario DECIMAL(10 , 2 )
+);
+
+-- Creación de la tabla Proveedor
+CREATE TABLE Proveedor (
+    ID_Proveedor_DWH INT PRIMARY KEY,
+    ID_Proveedor_T INT,
+    Nombre VARCHAR(255),
+    Categoria VARCHAR(100),
+    Contacto_principal VARCHAR(255),
+    Dias_pago INT,
+    Codigo_postal VARCHAR(20)
+);
+
+-- Creación de la tabla Cliente
+CREATE TABLE Cliente (
+    ID_Cliente_DWH INT PRIMARY KEY,
+    ID_Cliente_T INT,
+    Nombre VARCHAR(255),
+    ClienteFactura VARCHAR(255),
+    ID_CiudadEntrega_DWH INT,
+    LimiteCredito DECIMAL(10, 2),
+    FechaAperturaCuenta DATE,
+    DiasPago INT,
+    NombreGrupoCompra VARCHAR(255),
+    NombreCategoria VARCHAR(255)
+);
+
+-- Creación de la tabla Fecha
+CREATE TABLE Fecha (
+    ID_Fecha_DWH INT PRIMARY KEY,
+    Fecha DATE,
+    Dia INT,
+    Mes INT,
+    Anio INT,
+    Numero_semana_ISO INT
+);
+
+-- Creación de la tabla TipoTransaccion
+CREATE TABLE TipoTransaccion (
+    ID_Tipo_transaccion_DWH INT PRIMARY KEY,
+    ID_Tipo_transaccion_T INT,
+    Tipo VARCHAR(100)
+);
+
+-- Creación de la tabla Hecho_Movimiento
+CREATE TABLE Hecho_Movimiento (
+    ID_Hecho_Movimiento INT PRIMARY KEY AUTO_INCREMENT,
+    ID_Fecha_DWH INT,
+    ID_Producto_DWH INT,
+    ID_Proveedor_DWH INT,
+    ID_Cliente_DWH INT,
+    ID_Tipo_transaccion_DWH INT,
+    Cantidad INT,
+    FOREIGN KEY (ID_Fecha_DWH) REFERENCES Fecha(ID_Fecha_DWH),
+    FOREIGN KEY (ID_Producto_DWH) REFERENCES Producto(ID_Producto_DWH),
+    FOREIGN KEY (ID_Proveedor_DWH) REFERENCES Proveedor(ID_Proveedor_DWH),
+    FOREIGN KEY (ID_Cliente_DWH) REFERENCES Cliente(ID_Cliente_DWH),
+    FOREIGN KEY (ID_Tipo_transaccion_DWH) REFERENCES TipoTransaccion(ID_Tipo_transaccion_DWH)
+);
+```
+
+* **Entregable INSERT:Defina las sentencias para la inserción de 5 registros en todas las tablas del modelo multidimensional de movimientos.**
+```ruby
+-- Inserción de 5 registros en la tabla Fecha
+INSERT INTO Fecha (ID_Fecha_DWH, Fecha, Dia, Mes, Anio, Numero_semana_ISO) VALUES
+(20250801, '2025-08-01', 1, 8, 2025, 31),
+(20250802, '2025-08-02', 2, 8, 2025, 31),
+(20250803, '2025-08-03', 3, 8, 2025, 31),
+(20250804, '2025-08-04', 4, 8, 2025, 32),
+(20250805, '2025-08-05', 5, 8, 2025, 32);
+
+-- Inserción de 5 registros en la tabla Producto
+INSERT INTO Producto (ID_Producto_DWH, ID_Producto_T, Nombre, Marca, Color, Necesitarefrigeracion, Dias_tiempo_entrega, cantidad_por_salida, Precio_minorista_recomendado, Impuesto, Precio_unitario) VALUES
+(101, 1, 'Laptop', 'TechCorp', 'Gris', 0, 3, 1, 1200.00, 0.19, 1000.00),
+(102, 2, 'Mouse inalambrico', 'Perifery', 'Negro', 0, 2, 5, 25.00, 0.19, 20.00),
+(103, 3, 'Teclado mecanico', 'Keyboards Inc', 'Blanco', 0, 4, 2, 80.00, 0.19, 65.00),
+(104, 4, 'Monitor 27"', 'DisplayTech', 'Negro', 0, 5, 1, 350.00, 0.19, 300.00),
+(105, 5, 'Auriculares', 'AudioGear', 'Rojo', 0, 2, 3, 50.00, 0.19, 40.00);
+
+-- Inserción de 5 registros en la tabla Proveedor
+INSERT INTO Proveedor (ID_Proveedor_DWH, ID_Proveedor_T, Nombre, Categoria, Contacto_principal, Dias_pago, Codigo_postal) VALUES
+(201, 1, 'Global Supplies', 'Electronicos', 'Juan Perez', 30, '12345'),
+(202, 2, 'Tech Wholesale', 'Hardware', 'Maria Lopez', 45, '67890'),
+(203, 3, 'Components R Us', 'Piezas', 'Carlos Gomez', 60, '11122'),
+(204, 4, 'Audio Distributors', 'Audio', 'Ana Rodriguez', 30, '33344'),
+(205, 5, 'Screen Kings', 'Pantallas', 'Pedro Garcia', 45, '55566');
+
+-- Inserción de 5 registros en la tabla Cliente
+INSERT INTO Cliente (ID_Cliente_DWH, ID_Cliente_T, Nombre, ClienteFactura, ID_CiudadEntrega_DWH, LimiteCredito, FechaAperturaCuenta, DiasPago, NombreGrupoCompra, NombreCategoria) VALUES
+(301, 1, 'Cliente A', 'Cliente A Factura', 1, 5000.00, '2024-01-15', 30, 'Grupo A', 'Corporativo'),
+(302, 2, 'Cliente B', 'Cliente B Factura', 2, 10000.00, '2023-05-20', 45, 'Grupo B', 'Retail'),
+(303, 3, 'Cliente C', 'Cliente C Factura', 3, 7500.00, '2024-03-10', 30, 'Grupo A', 'Corporativo'),
+(304, 4, 'Cliente D', 'Cliente D Factura', 4, 2500.00, '2023-11-01', 60, 'Grupo C', 'Online'),
+(305, 5, 'Cliente E', 'Cliente E Factura', 5, 15000.00, '2024-06-25', 45, 'Grupo B', 'Retail');
+
+-- Inserción de 5 registros en la tabla TipoTransaccion
+INSERT INTO TipoTransaccion (ID_Tipo_transaccion_DWH, ID_Tipo_transaccion_T, Tipo) VALUES
+(401, 1, 'Venta'),
+(402, 2, 'Devolucion'),
+(403, 3, 'Entrada de inventario'),
+(404, 4, 'Salida de inventario'),
+(405, 5, 'Transferencia');
+
+-- Inserción de 5 registros en la tabla Hecho_Movimiento
+INSERT INTO Hecho_Movimiento (ID_Fecha_DWH, ID_Producto_DWH, ID_Proveedor_DWH, ID_Cliente_DWH, ID_Tipo_transaccion_DWH, Cantidad) VALUES
+(20250801, 101, 201, 301, 401, 10),
+(20250802, 102, 202, 302, 404, 5),
+(20250803, 103, 203, 303, 403, 20),
+(20250804, 104, 204, 304, 401, 8),
+(20250805, 105, 205, 305, 404, 15);
+
+```
+* **Entregable Entregable SELECT: Visualizar el número de productos que se movieron en el inventario en un rango de fechas por cliente, proveedor, y/o tipo de transacción**
+```ruby
+SELECT
+    f.Fecha,
+    c.Nombre AS Nombre_Cliente,
+    pr.Nombre AS Nombre_Proveedor,
+    tt.Tipo AS Tipo_Transaccion,
+    SUM(hm.Cantidad) AS Cantidad_Total_Movida
+FROM
+    Hecho_Movimiento AS hm
+JOIN
+    Fecha AS f ON hm.ID_Fecha_DWH = f.ID_Fecha_DWH
+JOIN
+    Cliente AS c ON hm.ID_Cliente_DWH = c.ID_Cliente_DWH
+JOIN
+    Proveedor AS pr ON hm.ID_Proveedor_DWH = pr.ID_Proveedor_DWH
+JOIN
+    TipoTransaccion AS tt ON hm.ID_Tipo_transaccion_DWH = tt.ID_Tipo_transaccion_DWH
+WHERE
+    f.Fecha BETWEEN '2025-08-01' AND '2025-08-05' -- Rango de fechas
+GROUP BY
+    f.Fecha,
+    c.Nombre,
+    pr.Nombre,
+    tt.Tipo
+ORDER BY
+    f.Fecha, c.Nombre;
+```
+
 ## Modelo dimensional(60 puntos): completitud y correctitud del modelo propuesto.   
 
 ## Scripts de inserción de datos en las tablas (2 filas por tabla)(20 puntos): completitud y correctitud .
+
+
 
 ## Sentencias SQL (20 puntos): completitud y correctitud.   
