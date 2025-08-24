@@ -21,7 +21,8 @@ Movimientos en el inventario de WWI | Visualizar el número de productos que se 
 [Archivo SQL con el Script del entregable CREATE, INSERT, SELECT.sql](https://github.com/user-attachments/files/21958994/Script.con.entregable.CREATE.INSERT.SELECT.sql)
 
 ### Vista Script por secciones mas su ejecucion
-* **Entregable CREATE: Defina las sentencias para crear las tablas de cliente y movimiento de acuerdo con el modelo multidimensional que se comparte **
+
+#### **Entregable CREATE: Defina las sentencias para crear las tablas de cliente y movimiento de acuerdo con el modelo multidimensional que se comparte**
 ```ruby
 -- Creación de la tabla Producto
 CREATE TABLE Producto (
@@ -96,8 +97,10 @@ CREATE TABLE Hecho_Movimiento (
     FOREIGN KEY (ID_Tipo_transaccion_DWH) REFERENCES TipoTransaccion(ID_Tipo_transaccion_DWH)
 );
 ```
+* prueba de ejecucion en MySQL WorkBench
+<img width="1650" height="253" alt="image" src="https://github.com/user-attachments/assets/af51cc2c-577a-4839-9597-203f969b7f33" />
 
-* **Entregable INSERT:Defina las sentencias para la inserción de 5 registros en todas las tablas del modelo multidimensional de movimientos.**
+#### **Entregable INSERT:Defina las sentencias para la inserción de 5 registros en todas las tablas del modelo multidimensional de movimientos.**
 ```ruby
 -- Inserción de 5 registros en la tabla Fecha
 INSERT INTO Fecha (ID_Fecha_DWH, Fecha, Dia, Mes, Anio, Numero_semana_ISO) VALUES
@@ -148,7 +151,13 @@ INSERT INTO Hecho_Movimiento (ID_Fecha_DWH, ID_Producto_DWH, ID_Proveedor_DWH, I
 (20250805, 105, 205, 305, 404, 15);
 
 ```
-* **Entregable Entregable SELECT: Visualizar el número de productos que se movieron en el inventario en un rango de fechas por cliente, proveedor, y/o tipo de transacción**
+
+* prueba de ejecucion en MySQL WorkBench
+
+<img width="1653" height="255" alt="image" src="https://github.com/user-attachments/assets/b1eb64f3-a5db-4a13-9775-3497721fe352" />
+
+#### **Entregable Entregable SELECT: Visualizar el número de productos que se movieron en el inventario en un rango de fechas por cliente, proveedor, y/o tipo de transacción**
+
 ```ruby
 SELECT
     f.Fecha,
@@ -176,6 +185,11 @@ GROUP BY
 ORDER BY
     f.Fecha, c.Nombre;
 ```
+* prueba de ejecucion en MySQL WorkBench
+<img width="1638" height="852" alt="image" src="https://github.com/user-attachments/assets/67ddb954-956b-4489-9857-6aa89e8656ef" />
+<img width="747" height="178" alt="image" src="https://github.com/user-attachments/assets/4803c931-0c1c-46ab-8929-40e52f30c74c" />
+
+
 
 ## Modelo dimensional(60 puntos): completitud y correctitud del modelo propuesto.   
 
