@@ -19,6 +19,7 @@ Movimientos en el inventario de WWI | Visualizar el número de productos que se 
 # ENTREGABLE:
 
 ## 1.Modelo dimensional(60 puntos): completitud y correctitud del modelo propuesto.   
+<img width="997" height="761" alt="image" src="https://github.com/user-attachments/assets/8d00f3e2-f96c-4e26-86a7-783007ae0cab" />
 
 ## 2. Scripts de inserción de datos en las tablas (2 filas por tabla)(20 puntos): completitud y correctitud & 3.Sentencias SQL (20 puntos): completitud y correctitud.   
 
