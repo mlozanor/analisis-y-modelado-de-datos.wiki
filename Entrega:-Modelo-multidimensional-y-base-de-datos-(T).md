@@ -1,4 +1,6 @@
+[Enunciado](https://github.com/mlozanor/analisis-y-modelado-de-datos/wiki/Entrega:-Modelo-multidimensional-y-base-de-datos-(T)#enunciado)
 
+[ENtregable](https://github.com/mlozanor/analisis-y-modelado-de-datos/wiki/Entrega:-Modelo-multidimensional-y-base-de-datos-(T)#entregable)
 
 <html>
 <body>
