@@ -43,7 +43,13 @@ Esta tabla permite un análisis granular y funciona como un **drill-down** del t
 
 ### [Link tablero funcional en lookerstudio (editable) ](https://lookerstudio.google.com/reporting/10293075-326e-4879-80eb-ee821898237e)
 
+### Video explicativo
+https://github.com/user-attachments/assets/e33c2fd9-65c1-4788-b9eb-8e0131f955cd
+
 ### Query usada para improtar los datos desde MySQL:
+
+
+
 
 ```sql
 SELECT 
