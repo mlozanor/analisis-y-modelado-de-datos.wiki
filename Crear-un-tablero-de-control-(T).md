@@ -1,11 +1,42 @@
 # Entregables
 
 ## 1. Mock-up del Tablero
+![WhatsApp Image 2025-09-16 at 7 21 30 PM](https://github.com/user-attachments/assets/4da2681f-2ae3-4baa-9d5f-54d7301e071b)
+
+## 📊 Mock-up del Tablero de Control
+
+El tablero de control se organizó en **secciones jerárquicas y claras**, priorizando la facilidad de análisis y la interacción del usuario final.
+
+### 1. Encabezado superior
+- Incluye el **título del tablero**.
+- Barra de **filtros globales** (Fecha, Cliente, Proveedor, Tipo de Transacción) que afectan a todos los gráficos.
+
+### 2. Gráficos principales (parte superior)
+- **Movimientos por Cliente** → gráfico de barras con el top de clientes según unidades movidas.
+- **Movimientos por Proveedor** → gráfico de barras para identificar a los proveedores con mayor participación en el inventario.
+- **Movimientos por Tipo de Transacción** → gráfico que desglosa entradas, salidas y ajustes de inventario.
+
+### 3. Gráficos complementarios (parte media)
+- **Movimientos por Producto** → gráfico de barras que muestra los productos con mayor rotación.
+- **Evolución en el Tiempo** → gráfico de líneas o barras que muestra la tendencia de movimientos mes a mes.
+
+### 4. Vista Detallada (parte inferior)
+- **Tabla dinámica** con columnas:
+  - Fecha
+  - Cliente
+  - Proveedor
+  - Producto
+  - Tipo de Transacción
+  - Cantidad
+
+Esta tabla permite un análisis granular y funciona como un **drill-down** del tablero.
+
+---
 
 ## 2. Tablero Funcional y Video Técnico
 
 ### [Link tablero funcional en lookerstudio ](https://lookerstudio.google.com/reporting/10293075-326e-4879-80eb-ee821898237e)
-
+---
 ## 3. Análisis de Caso de Uso
 
 ### Análisis de Caso de Uso
