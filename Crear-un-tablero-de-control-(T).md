@@ -41,7 +41,7 @@ Esta tabla permite un análisis granular y funciona como un **drill-down** del t
 
 ## 2. Tablero Funcional y Video Técnico
 
-### [Link tablero funcional en lookerstudio ](https://lookerstudio.google.com/reporting/10293075-326e-4879-80eb-ee821898237e)
+### [Link tablero funcional en lookerstudio (editable) ](https://lookerstudio.google.com/reporting/10293075-326e-4879-80eb-ee821898237e)
 ---
 ## 3. Análisis de Caso de Uso
 
