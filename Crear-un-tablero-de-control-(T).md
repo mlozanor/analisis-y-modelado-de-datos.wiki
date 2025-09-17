@@ -91,9 +91,10 @@ LEFT JOIN ProductoHistoria ph
     ON h.ID_Producto_DWH = ph.ID_Producto_DWH
 LEFT JOIN TipoTransaccion t 
     ON h.ID_Tipo_transaccion_DWH = t.ID_Tipo_transaccion_DWH;
-
+```
 
 ---
+
 ## 3. Análisis de Caso de Uso
 
 ### Análisis de Caso de Uso
