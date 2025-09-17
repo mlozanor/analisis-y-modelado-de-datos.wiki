@@ -42,6 +42,57 @@ Esta tabla permite un análisis granular y funciona como un **drill-down** del t
 ## 2. Tablero Funcional y Video Técnico
 
 ### [Link tablero funcional en lookerstudio (editable) ](https://lookerstudio.google.com/reporting/10293075-326e-4879-80eb-ee821898237e)
+
+### Query usada para improtar los datos desde MySQL:
+
+```sql
+SELECT 
+    -- 🔹 Fecha
+    f.ID_Fecha,
+    f.Fecha,
+    f.Dia,
+    f.Mes,
+    f.Annio,
+    f.Numero_semana_ISO,
+
+    -- 🔹 Cliente
+    c.ID_Cliente_DWH,
+    c.Nombre AS Nombre_Cliente,
+    c.NombreGrupoCompra AS Grupo_Compra_Cliente,
+    c.NombreCategoria AS Categoria_Cliente,
+
+    -- 🔹 Proveedor
+    p.ID_Proveedor_DWH,
+    p.Nombre AS Nombre_Proveedor,
+    p.Categoria AS Categoria_Proveedor,
+
+    -- 🔹 Producto
+    ph.ID_Producto_DWH,
+    ph.Nombre AS Nombre_Producto,
+    ph.Marca AS Marca_Producto,
+    ph.Color AS Color_Producto,
+    ph.Precio_unitario,
+    ph.Precio_minorista_recomendado,
+
+    -- 🔹 Tipo de Transacción
+    t.ID_Tipo_transaccion_DWH,
+    t.Tipo AS Tipo_Transaccion,
+
+    -- 🔹 Métrica principal
+    h.Cantidad
+FROM Hecho_Movimiento5000 h
+LEFT JOIN Fecha f 
+    ON h.ID_Fecha = f.ID_Fecha
+LEFT JOIN Cliente c 
+    ON h.ID_Cliente_DWH = c.ID_Cliente_DWH
+LEFT JOIN Proveedor p 
+    ON h.ID_Proveedor_DWH = p.ID_Proveedor_DWH
+LEFT JOIN ProductoHistoria ph 
+    ON h.ID_Producto_DWH = ph.ID_Producto_DWH
+LEFT JOIN TipoTransaccion t 
+    ON h.ID_Tipo_transaccion_DWH = t.ID_Tipo_transaccion_DWH;
+
+
 ---
 ## 3. Análisis de Caso de Uso
 
