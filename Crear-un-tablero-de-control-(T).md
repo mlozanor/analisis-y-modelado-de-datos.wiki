@@ -1,7 +1,13 @@
 # Entregables
 
 ## 1. Mock-up del Tablero
+### Mock-up a mano
 ![WhatsApp Image 2025-09-16 at 7 21 30 PM](https://github.com/user-attachments/assets/4da2681f-2ae3-4baa-9d5f-54d7301e071b)
+### Mock-up con herramientas de lookerstudio
+
+![Crear_un_tablero_de_control_(T) (1)_page-0001](https://github.com/user-attachments/assets/e9c709f7-000f-4cb7-9241-74dd5bbe3262)
+
+
 
 ## 📊 Mock-up del Tablero de Control
 
